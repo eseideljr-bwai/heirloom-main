@@ -14,7 +14,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function inviteError(err: unknown): string {
   if (!(err instanceof ApiError)) return 'Couldn’t send the invitation. Please try again.';
-  if (err.status === 409) return 'This Family Space is full.';
+  if (err.status === 409) return 'This Family Tree is full.';
   if (err.status === 422) return err.firstFieldError() ?? 'That email wasn’t accepted.';
   if (err.status === 429) return 'Too many invitations sent today. Try again tomorrow.';
   return 'Couldn’t send the invitation. Please try again.';
@@ -64,7 +64,7 @@ export default function SpaceHomesPanel({
   }
 
   return (
-    <aside className="sp-homes" aria-label="Homes in this Family Space">
+    <aside className="sp-homes" aria-label="Homes in this Family Tree">
       <div className="sp-homes__head">
         <p className="sp-homes__label">Homes</p>
         <p className="sp-homes__count">
@@ -117,7 +117,7 @@ export default function SpaceHomesPanel({
       {canInvite && (
         <p className="sp-homes__note">
           Invited homes appear in the tree and the tapestry once their owner accepts.{' '}
-          <Link href="/spaces/manage">Manage Space</Link>
+          <Link href="/spaces/manage">Manage Family Tree</Link>
         </p>
       )}
     </aside>

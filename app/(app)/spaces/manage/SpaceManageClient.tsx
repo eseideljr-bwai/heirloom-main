@@ -46,8 +46,8 @@ const shortDate = (iso: string) =>
 
 const REASON: Record<SpacePendingHome['reason'], string> = {
   merge: 'Offered after someone merged into this Home.',
-  leave: 'A new Home of their own, after someone left one of this Space’s Homes.',
-  removed: 'A new Home of their own, after a Home in this Space removed them. Approving it lets them see this Space’s people again.',
+  leave: 'A new Home of their own, after someone left one of this Family Tree’s Homes.',
+  removed: 'A new Home of their own, after a Home in this Family Tree removed them. Approving it lets them see this Family Tree’s people again.',
 };
 
 /** Error code from the API's `{ error, message }` body, when it sends one. */
@@ -60,14 +60,14 @@ function plainError(err: unknown, fallback: string): string {
   if (!(err instanceof ApiError)) return fallback;
   const code = errorCode(err);
   if (code === 'transfer_ownership_first') {
-    return 'This is the Home the Space’s owner is in. Transfer the Space to someone else first.';
+    return 'This is the Home the Family Tree’s owner is in. Transfer the Family Tree to someone else first.';
   }
-  if (code === 'space_full') return 'This Family Space has no free Home slots left.';
-  if (code === 'already_member') return 'That Home is already in the Space.';
-  if (err.status === 403) return 'Only the Space’s owner can do that.';
-  if (err.status === 404) return 'That is no longer in this Space. Reload the page and try again.';
+  if (code === 'space_full') return 'This Family Tree has no free Home slots left.';
+  if (code === 'already_member') return 'That Home is already in the Family Tree.';
+  if (err.status === 403) return 'Only the Family Tree’s owner can do that.';
+  if (err.status === 404) return 'That is no longer in this Family Tree. Reload the page and try again.';
   if (err.status === 410) return 'That invitation was already accepted. Remove the Home instead.';
-  if (err.status === 423) return 'This Family Space is read-only right now, so it can’t be changed.';
+  if (err.status === 423) return 'This Family Tree is read-only right now, so it can’t be changed.';
   if (err.status === 429) return 'You’re going too fast. Give it a moment and try again.';
   if (err.status === 401) return 'Your session has expired. Please sign in again.';
   return err.firstFieldError() || err.message || fallback;
@@ -98,7 +98,7 @@ export default function SpaceManageClient({ spaceId, manage }: Props) {
     <>
       <div className="mg-card">
         <div className="mg-card__head">
-          <span className="mg-card__title">Family Homes in this Space ({homes.length})</span>
+          <span className="mg-card__title">Family Homes in this Family Tree ({homes.length})</span>
           <span className="mg-card__spacer" />
           {canEdit && (
             <button type="button" className="mg-card__action" onClick={() => setModal({ kind: 'invite' })}>
@@ -204,7 +204,7 @@ export default function SpaceManageClient({ spaceId, manage }: Props) {
 
       <div className="mg-card mg-card--spaced">
         <div className="mg-card__head">
-          <span className="mg-card__title">Who looks after this Space</span>
+          <span className="mg-card__title">Who looks after this Family Tree</span>
         </div>
         <div className="mg-row">
           <div className="mg-row__body">
@@ -225,8 +225,8 @@ export default function SpaceManageClient({ spaceId, manage }: Props) {
           <div className="mg-row__body">
             <p className="mg-row__name">{successor ? `${successor.name}${successor.is_you ? ' · You' : ''}` : 'Nobody yet'}</p>
             <p className="mg-row__sub">
-              Successor. Takes the Space over if its owner goes
-              {successor ? '.' : '; with none, the Space becomes read-only.'}
+              Successor. Takes the Family Tree over if its owner goes
+              {successor ? '.' : '; with none, the Family Tree becomes read-only.'}
             </p>
           </div>
           {canEdit && nominees.length > 0 && (
@@ -241,7 +241,7 @@ export default function SpaceManageClient({ spaceId, manage }: Props) {
 
       <div className="mg-card mg-card--spaced mg-leave">
         <div className="mg-card__head">
-          <span className="mg-card__title">Leave this Family Space</span>
+          <span className="mg-card__title">Leave this Family Tree</span>
         </div>
         {space.viewer.can_leave ? (
           <div className="mg-leave__body">
@@ -250,14 +250,14 @@ export default function SpaceManageClient({ spaceId, manage }: Props) {
               Vault, kinloom and comment stays.
             </p>
             <button type="button" className="mg-btn mg-btn--danger" onClick={() => setModal({ kind: 'leave' })}>
-              Leave Space
+              Leave Family Tree
             </button>
           </div>
         ) : (
           <p className="mg-card__empty">
             {space.viewer.role === 'owner'
-              ? 'You own this Space, so your home can’t leave until someone else takes it over.'
-              : 'Only the owner or co-owner of your Family Home can take it out of a Space.'}
+              ? 'You own this Family Tree, so your home can’t leave until someone else takes it over.'
+              : 'Only the owner or co-owner of your Family Home can take it out of a Family Tree.'}
           </p>
         )}
       </div>
@@ -283,7 +283,7 @@ export default function SpaceManageClient({ spaceId, manage }: Props) {
       {modal?.kind === 'approve' && (
         <ParentsModal
           title={`Approve ${modal.pending.name}?`}
-          text="It joins the Space and its people can read what Homes publish here. You can place it on the tree now, or leave that for later."
+          text="It joins the Family Tree and its people can read what Homes publish here. You can place it on the tree now, or leave that for later."
           confirmLabel="Approve"
           options={homes}
           initial={[]}
@@ -298,7 +298,7 @@ export default function SpaceManageClient({ spaceId, manage }: Props) {
       {modal?.kind === 'remove' && (
         <ConfirmModal
           title={`Remove ${modal.home.name}?`}
-          text="What its people published to this Space is taken back, and they stop seeing the Space. Their Vaults, kinlooms and other rooms are untouched. Homes under it lose it as a parent."
+          text="What its people published to this Family Tree is taken back, and they stop seeing the Family Tree. Their Vaults, kinlooms and other rooms are untouched. Homes under it lose it as a parent."
           confirmLabel="Remove"
           danger
           onCancel={close}
@@ -348,8 +348,8 @@ export default function SpaceManageClient({ spaceId, manage }: Props) {
       )}
       {modal?.kind === 'transfer' && (
         <PersonModal
-          title="Transfer this Space"
-          text="Choose who owns it next. You stay in the Space as a member. Only the new owner can hand it back."
+          title="Transfer this Family Tree"
+          text="Choose who owns it next. You stay in the Family Tree as a member. Only the new owner can hand it back."
           confirmLabel="Transfer ownership"
           danger
           people={nominees}
@@ -365,7 +365,7 @@ export default function SpaceManageClient({ spaceId, manage }: Props) {
       {modal?.kind === 'successor' && (
         <PersonModal
           title="Name a successor"
-          text="They take the Space over if you can no longer own it. With none, it becomes read-only."
+          text="They take the Family Tree over if you can no longer own it. With none, it becomes read-only."
           confirmLabel="Save"
           allowNone
           initial={successor?.id ?? ''}
@@ -381,8 +381,8 @@ export default function SpaceManageClient({ spaceId, manage }: Props) {
       {modal?.kind === 'leave' && (
         <ConfirmModal
           title={`Leave ${space.name}?`}
-          text="Your whole Family Home leaves. What your home’s people published here is taken back, and you stop seeing this Space and its other Homes. Every Vault and kinloom stays as it is."
-          confirmLabel="Leave Space"
+          text="Your whole Family Home leaves. What your home’s people published here is taken back, and you stop seeing this Family Tree and its other Homes. Every Vault and kinloom stays as it is."
+          confirmLabel="Leave Family Tree"
           danger
           onCancel={close}
           onConfirm={async () => {
@@ -444,7 +444,7 @@ function InviteModal({
       <form className="modal" onSubmit={onSubmit}>
         <h3 className="modal-title">Invite a Family Home</h3>
         <p className="modal-text">
-          We’ll email a link to the person. When they accept, their whole Family Home joins this Space.
+          We’ll email a link to the person. When they accept, their whole Family Home joins this Family Tree.
           {' '}{slots.used} of {slots.max} Home slots used.
         </p>
         {!link ? (
@@ -658,7 +658,7 @@ function ParentsModal({
         <p className="modal-text">{text}</p>
         <div className="settings-fields">
           {options.length === 0 ? (
-            <p className="modal-text">There is no other Home in this Space yet, so it starts a line of its own.</p>
+            <p className="modal-text">There is no other Home in this Family Tree yet, so it starts a line of its own.</p>
           ) : (
             <>
               <p className="field-label">Comes from (up to two)</p>

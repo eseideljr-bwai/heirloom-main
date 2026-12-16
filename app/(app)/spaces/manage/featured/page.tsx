@@ -58,7 +58,7 @@ export default async function FeaturedOnTapestryPage() {
     ),
   ]);
 
-  const spaceName = ('data' in manageRes && manageRes.data.space.name?.trim()) || 'this Family Space';
+  const spaceName = ('data' in manageRes && manageRes.data.space.name?.trim()) || 'this Family Tree';
 
   let forbidden = false;
   let failed = false;
@@ -74,7 +74,7 @@ export default async function FeaturedOnTapestryPage() {
     body = (
       <div className="empty-card">
         <p className="empty-card__text">
-          Only the owner of a Family Space chooses what it features. You can see the result on the Tapestry.
+          Only the owner of a Family Tree chooses what it features. You can see the result on the Tapestry.
         </p>
       </div>
     );
@@ -118,7 +118,7 @@ export default async function FeaturedOnTapestryPage() {
       <h1 className="mg-page__title">Featured on the Tapestry</h1>
       <ManageTabs scope="space" />
       <p className="feat-lead">
-        Choose what the homes in this Family Space see first. Kinloom decides how
+        Choose what the homes in this Family Tree see first. Kinloom decides how
         it sits on the page.
       </p>
       {body}

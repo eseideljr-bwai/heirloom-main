@@ -96,11 +96,11 @@ export default function InviteAcceptClient({ token, preview, dead, session, vaul
     return (
       <div className="invite-page">
         <h1 className="invite-page__title">
-          {connected ? `${spaceName || 'This Family Space'} is connected.` : `Welcome to ${accepted.home.name}.`}
+          {connected ? `${spaceName || 'This Family Tree'} is connected.` : `Welcome to ${accepted.home.name}.`}
         </h1>
         <p className="invite-page__lede">
           {connected
-            ? 'Your Family Home is now part of this Family Space. Each person chooses what to publish there.'
+            ? 'Your Family Home is now part of this Family Tree. Each person chooses what to publish there.'
             : 'You’re part of this home now. Their kinlooms are waiting for you.'}
         </p>
         <div className="vis-row vis-row--center">
@@ -288,7 +288,7 @@ function InviteePanel({
         <h1 className="invite-page__title">You can’t accept this one.</h1>
         <p className="invite-page__lede">
           {preview.kind === 'space'
-            ? 'Only the owner or co-owner of a Family Home can connect it to a Family Space, or your Home is already part of this one.'
+            ? 'Only the owner or co-owner of a Family Home can connect it to a Family Tree, or your Home is already part of this one.'
             : 'You’re already part of this home.'}
         </p>
         <div className="vis-row vis-row--center">
@@ -336,11 +336,11 @@ function InviteePanel({
     notes.push('Your current Home is just you, so it is closed when you move.');
   }
   if (preview.mode === 'connect') {
-    notes.push('Your Home becomes part of this Family Space right away.');
+    notes.push('Your Home becomes part of this Family Tree right away.');
     notes.push('Nothing is published for you. Each person chooses what to share there.');
   }
 
-  const title = preview.mode === 'connect' ? 'Connect to this Family Space?' : 'Join this family?';
+  const title = preview.mode === 'connect' ? 'Connect to this Family Tree?' : 'Join this family?';
 
   return (
     <div className={`invite-page${isHome && vault.length > 0 ? ' invite-page--wide' : ''}`}>

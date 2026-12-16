@@ -66,7 +66,7 @@ const STEPS: Omit<GetStartedStep, 'n'>[] = [
     href: '/home',
     matches: p => p === '/home',
     anchor: 'home',
-    tip: 'This is your Family Home — a private place for the people under your roof. Whatever you publish here is the first thing they see, and nothing leaves it unless you send it on to a Family Space.',
+    tip: 'This is your Family Home — a private place for the people under your roof. Whatever you publish here is the first thing they see, and nothing leaves it unless you send it on to a Family Tree.',
     where: 'My Home, in the main navigation. The Kinloom logo always brings you back here.',
   },
   {
@@ -127,22 +127,22 @@ const STEPS: Omit<GetStartedStep, 'n'>[] = [
     tip: [
       'Your Family Home is your immediate family: you, your spouse, and your children who live with you. For most families, that’s a couple using two of the three seats, with the kids added as free family profiles. A Home can also be just you.',
       'Invite your immediate family, and add profiles for anyone without an account, like a young child.',
-      'Live with roommates or extended family? Each household keeps its own Home. You can connect Homes later through a Family Space.',
+      'Live with roommates or extended family? Each household keeps its own Home. You can connect Homes later through a Family Tree.',
     ],
     where: 'Manage Home, in the main navigation.',
   },
   {
     key: 'spaces',
-    title: 'Create a Family Space',
-    nextLabel: 'Family Spaces',
+    title: 'Create a Family Tree',
+    nextLabel: 'Family Trees',
     href: '/spaces',
-    // `/spaces` lands on the Tapestry. Show there while it is the empty
+    // `/spaces` lands on the Family Tree. Show there while it is the empty
     // state or the walk led there, and always on the create wizard.
     matches: (p, { walking, noSpaces }) =>
-      p === '/spaces/new' || (p === '/spaces/tapestry' && (noSpaces || walking === 'spaces')),
+      p === '/spaces/new' || (p === '/spaces/tree' && (noSpaces || walking === 'spaces')),
     anchor: 'spaces',
-    tip: 'A Family Space gathers homes — your parents’, your siblings’, your cousins’ — around one shared tapestry. Create one, or wait for an invitation.',
-    where: 'Family Spaces, at the end of the main navigation.',
+    tip: 'A Family Tree gathers homes — your parents’, your siblings’, your cousins’ — around one shared tapestry. Create one, or wait for an invitation.',
+    where: 'Family Trees, at the end of the main navigation.',
   },
 ];
 

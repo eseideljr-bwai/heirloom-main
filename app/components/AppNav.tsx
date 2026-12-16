@@ -72,7 +72,7 @@ const HOME_NAV: NavLink[] = [
 ];
 
 /** Row 1's way into row 2, set off from the Home links by a divider. */
-const SPACES_LINK: NavLink = { href: '/spaces', label: 'Family Spaces', tour: 'spaces' };
+const SPACES_LINK: NavLink = { href: '/spaces', label: 'Family Trees', tour: 'spaces' };
 
 const ACCOUNT_NAV: NavLink[] = [
   { href: '/vault',          label: 'My Vault' },
@@ -81,10 +81,10 @@ const ACCOUNT_NAV: NavLink[] = [
 ];
 
 const SPACE_NAV: NavLink[] = [
-  { href: '/spaces/tapestry',    label: 'Family Tapestry' },
   { href: '/spaces/tree',        label: 'Family Tree', lineageOnly: true },
+  { href: '/spaces/tapestry',    label: 'Family Tapestry' },
   { href: '/spaces/legacy-bank', label: 'Family Legacy Bank' },
-  { href: '/spaces/manage',      label: 'Manage Space' },
+  { href: '/spaces/manage',      label: 'Manage Family Tree' },
 ];
 
 /**
@@ -131,8 +131,8 @@ function FamilySpaceSwitcher() {
   if (spaces.length === 0 && !canCreate) return null;
 
   const label = spaces.length === 0
-    ? 'No Family Spaces yet'
-    : activeSpace?.name?.trim() || 'Family space';
+    ? 'No Family Trees yet'
+    : activeSpace?.name?.trim() || 'Family tree';
   // A lone Space has nothing to switch to, unless there is also "Create".
   const interactive = spaces.length > 1 || canCreate;
 
@@ -153,8 +153,8 @@ function FamilySpaceSwitcher() {
         <div className="space-switcher__menu">
           {spaces.length > 0 && (
             <>
-              <p className="space-switcher__heading">Family Spaces</p>
-              <ul className="space-switcher__list" role="listbox" aria-label="Family Spaces">
+              <p className="space-switcher__heading">Family Trees</p>
+              <ul className="space-switcher__list" role="listbox" aria-label="Family Trees">
                 {spaces.map(s => {
                   const isActive = s.id === activeSpaceId;
                   return (
@@ -190,7 +190,7 @@ function FamilySpaceSwitcher() {
               onClick={() => setOpen(false)}
             >
               <span className="space-switcher__plus" aria-hidden="true">+</span>
-              Create a Family Space
+              Create a Family Tree
             </Link>
           )}
         </div>
@@ -232,7 +232,7 @@ export default function AppNav({ user }: { user: AuthUser }) {
   const menuRef = useRef<HTMLDivElement>(null);
   const wasOpen = useRef(false);
 
-  // The create wizard is a Family Space screen on row 1 ("Family Spaces"
+  // The create wizard is a Family Space screen on row 1 ("Family Trees"
   // stays lit) but belongs to no Space yet, so row 2 isn't shown on it.
   const inSpaces = (pathname === '/spaces' || pathname.startsWith('/spaces/')) && pathname !== '/spaces/new';
 
@@ -430,7 +430,7 @@ export default function AppNav({ user }: { user: AuthUser }) {
         {inSpaces && (
           <div className="topnav__row topnav__row--scope">
             <FamilySpaceSwitcher />
-            <nav className="topnav__links topnav__links--scope" aria-label="Family space">
+            <nav className="topnav__links topnav__links--scope" aria-label="Family tree">
               {spaceItems.map(l => (
                 <Link
                   key={l.href}

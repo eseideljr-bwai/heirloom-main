@@ -26,17 +26,17 @@ const MAX_INVITES = 10;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function createError(err: unknown): string {
-  if (!(err instanceof ApiError)) return 'Couldn’t create the Family Space. Please try again.';
-  if (err.status === 402) return 'Creating a Family Space needs the Family plan.';
-  if (err.status === 403) return 'Only the owner or a co-owner of your Family Home can create a Family Space.';
+  if (!(err instanceof ApiError)) return 'Couldn’t create the Family Tree. Please try again.';
+  if (err.status === 402) return 'Creating a Family Tree needs the Family plan.';
+  if (err.status === 403) return 'Only the owner or a co-owner of your Family Home can create a Family Tree.';
   if (err.status === 422) return err.firstFieldError() ?? 'Check the name and try again.';
   if (err.status === 429) return 'You’re going too fast. Give it a moment and try again.';
-  return 'Couldn’t create the Family Space. Please try again.';
+  return 'Couldn’t create the Family Tree. Please try again.';
 }
 
 function inviteError(err: unknown): string {
   if (!(err instanceof ApiError)) return 'It didn’t send.';
-  if (err.status === 409) return 'This Family Space is full.';
+  if (err.status === 409) return 'This Family Tree is full.';
   if (err.status === 422) return err.firstFieldError() ?? 'That email wasn’t accepted.';
   if (err.status === 429) return 'Too many invitations sent today. Try again tomorrow.';
   return 'It didn’t send.';
@@ -71,7 +71,7 @@ function Preview({
     <aside className="csw-preview" aria-label="How it will appear">
       <p className="csw-preview__label">How it will appear</p>
       <p className={`csw-preview__pill${name.trim() ? '' : ' is-empty'}`}>
-        <span className="csw-preview__name">{name.trim() || 'Your Family Space'}</span>
+        <span className="csw-preview__name">{name.trim() || 'Your Family Tree'}</span>
         <span className="csw-preview__count">1 home</span>
       </p>
 
@@ -152,15 +152,15 @@ export default function CreateSpaceWizard() {
   if (!user) return null;
 
   const blocked = createSpaceBlockedReason(user);
-  const backHref = familySpaces.length > 0 ? '/spaces/tapestry' : '/home';
+  const backHref = familySpaces.length > 0 ? '/spaces' : '/home';
   const backLabel = familySpaces.length > 0 ? 'Back to Family Tapestry' : 'Back to your home';
 
   if (blocked) {
     return (
       <div className="csw">
         <Link href={backHref} className="csw__back">← {backLabel}</Link>
-        <p className="eyebrow">Create a Family Space</p>
-        <h1 className="csw__title">You can’t create a Family Space yet.</h1>
+        <p className="eyebrow">Create a Family Tree</p>
+        <h1 className="csw__title">You can’t create a Family Tree yet.</h1>
         <p className="csw__lead">{blocked}</p>
         {canUpgradeToCreateSpace(user) && <UpgradeToFamily />}
       </div>
@@ -171,13 +171,13 @@ export default function CreateSpaceWizard() {
   if (partial) {
     return (
       <div className="csw">
-        <p className="eyebrow">Create a Family Space</p>
+        <p className="eyebrow">Create a Family Tree</p>
         <h1 className="csw__title" ref={headingRef} tabIndex={-1}>
           {partial.name} is ready.
         </h1>
         <p className="csw__lead">
           {partial.failed.length === 1 ? 'One invitation' : `${partial.failed.length} invitations`} didn’t go out.
-          You can send {partial.failed.length === 1 ? 'it' : 'them'} again from Manage Space.
+          You can send {partial.failed.length === 1 ? 'it' : 'them'} again from Manage Family Tree.
         </p>
         <ul className="csw-failed">
           {partial.failed.map(f => (
@@ -186,7 +186,7 @@ export default function CreateSpaceWizard() {
         </ul>
         <div className="csw__actions">
           <button type="button" className="btn-save" onClick={() => router.push('/spaces/manage')}>
-            Go to Manage Space
+            Go to Manage Family Tree
           </button>
         </div>
       </div>
@@ -212,7 +212,7 @@ export default function CreateSpaceWizard() {
 
   function onName(e: React.FormEvent) {
     e.preventDefault();
-    if (!name.trim()) { setError('Give the Family Space a name.'); return; }
+    if (!name.trim()) { setError('Give the Family Tree a name.'); return; }
     go(1);
   }
 
@@ -295,12 +295,12 @@ export default function CreateSpaceWizard() {
 
       <div className="csw__grid">
         <div className="csw__main">
-          <p className="eyebrow">Create a Family Space</p>
+          <p className="eyebrow">Create a Family Tree</p>
 
           {step === 0 && (
             <form onSubmit={onName} noValidate>
               <h1 className="csw__title" ref={headingRef} tabIndex={-1}>What is this family called?</h1>
-              <p className="csw__lead">A Family Space is where your extended family’s story is kept together.</p>
+              <p className="csw__lead">A Family Tree is where your extended family’s story is kept together.</p>
 
               <div className="settings-fields">
                 <div>
@@ -458,7 +458,7 @@ export default function CreateSpaceWizard() {
                   <dt>Invitations</dt>
                   <dd>
                     {clean.length === 0
-                      ? 'None yet. You can invite homes from Manage Space.'
+                      ? 'None yet. You can invite homes from Manage Family Tree.'
                       : clean.map(i => (i.name ? `${i.name} (${i.email})` : i.email)).join(', ')}
                   </dd>
                   <dd className="csw-review__edit">
