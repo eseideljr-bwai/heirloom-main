@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ message: 'Not authenticated.' }, { status: 401 });
   }
   if (!state.spaces.some(s => s.id === body.id)) {
-    return NextResponse.json({ message: 'Your Home is not in that Family Space.' }, { status: 403 });
+    return NextResponse.json({ message: 'Your Home is not in that Family Tree.' }, { status: 403 });
   }
 
   const res = NextResponse.json({ ok: true, id: body.id });

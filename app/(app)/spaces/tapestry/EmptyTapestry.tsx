@@ -38,7 +38,7 @@ export default function EmptyTapestry({
   return (
     <div className="tap-page">
       <section className="tap-head">
-        <p className="eyebrow">{justCreated ? 'Family Space · just created' : 'The Family Tapestry'}</p>
+        <p className="eyebrow">{justCreated ? 'Family Tree · just created' : 'The Family Tapestry'}</p>
         <h1 className="tap-head__title">{spaceName}</h1>
         {(description?.trim() || summary) && (
           <p className="tap-head__lead">{description?.trim() || summary}</p>

@@ -7,7 +7,7 @@ const FAQS = [
   },
   {
     q: 'Who can see my kinlooms?',
-    a: 'Only the family members you\'ve invited to your private family space. Kinloom is invite-only by design — nothing you create is public.',
+    a: 'Only the people you choose: your Family Home, and any Family Trees you publish to. Kinloom is invite-only by design — nothing you create is public.',
   },
   {
     q: 'How does the AI Legacy Bank work?',
@@ -19,7 +19,7 @@ const FAQS = [
   },
   {
     q: 'How do I invite family members?',
-    a: 'Go to Family → Members and use the invite button. Invited members receive an email with a link to join your family space.',
+    a: 'Go to Manage Home and use the invite button. Invited members receive an email with a link to join your Family Home.',
   },
   {
     q: 'Can I export my kinlooms?',

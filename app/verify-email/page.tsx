@@ -123,7 +123,7 @@ export default function VerifyEmail() {
           <h1 className="auth-page__title">Confirm your email</h1>
           <p className="auth-page__sub">
             We sent a verification link to{' '}
-            <strong>{user?.email ?? 'your email'}</strong>. Open it to unlock your family space.
+            <strong>{user?.email ?? 'your email'}</strong>. Open it to finish setting up your account.
           </p>
         </div>
 

@@ -8,7 +8,7 @@ export default function DataNotice({ what }: { what: string }) {
   return (
     <div className="data-notice">
       <p className="data-notice__text">
-        This family space wouldn’t return {what}. The account may not currently
+        Kinloom couldn’t load {what}. The account may not currently
         be permitted to read it, or the membership needs repairing on the server.
       </p>
       <p className="data-notice__sub">

@@ -21,7 +21,7 @@ const meter = (used: number, max: number) => (max > 0 ? Math.min(100, Math.round
 export default async function ManageFamilySpacePage() {
   await requireHome();
   const spaceId = await getActiveFamilySpaceId();
-  if (!spaceId) return <NoFamilySpace what="Manage Space" />;
+  if (!spaceId) return <NoFamilySpace what="Manage Family Tree" />;
 
   const manage = await serverKinloomApi
     .get('/family-spaces/{familySpace}/manage', { path: { familySpace: spaceId } })
@@ -30,7 +30,7 @@ export default async function ManageFamilySpacePage() {
       throw err;
     });
 
-  const spaceName = manage?.space.name?.trim() || 'this Family Space';
+  const spaceName = manage?.space.name?.trim() || 'this Family Tree';
   const isOwner = manage?.space.viewer.can_edit ?? false;
   const slots = manage?.space.home_slots;
 
@@ -44,7 +44,7 @@ export default async function ManageFamilySpacePage() {
         <div className="mg-notice">
           <span className="mg-notice__text">
             {manage.space.read_only
-              ? 'This Family Space is read-only because it lost its owner. Everything can still be read, but nothing here can change.'
+              ? 'This Family Tree is read-only because it lost its owner. Everything can still be read, but nothing here can change.'
               : isOwner
                 ? `You own ${spaceName}. You approve the Homes that join it and declare where each one sits in the tree.`
                 : `You are a member of ${spaceName}. You can see which Homes belong and, if you own or co-own your home, take it out.`}
@@ -52,7 +52,7 @@ export default async function ManageFamilySpacePage() {
         </div>
       )}
 
-      {manage === null && <DataNotice what="this Family Space’s Homes" />}
+      {manage === null && <DataNotice what="this Family Tree’s Homes" />}
 
       {manage && (
         <div className="mg-grid">
@@ -73,7 +73,7 @@ export default async function ManageFamilySpacePage() {
               <span className="mg-seats__fill" style={{ width: `${slots ? meter(slots.used, slots.max) : 0}%` }} />
             </div>
             <p className="mg-seats__scope">
-              A Family Space connects homes, not people. Each home manages its own
+              A Family Tree connects homes, not people. Each home manages its own
               seats, and nothing here lets you reach inside another home.
             </p>
             {manage.pending && manage.pending.length > 0 && (

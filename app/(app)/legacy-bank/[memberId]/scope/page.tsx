@@ -81,7 +81,7 @@ export default async function LegacyBankScopePage({ params }: { params: { member
               <div key={r.kind} className="scope-row">
                 <span className="scope-row__label">{r.label}</span>
                 <span className="scope-row__note">
-                  {r.kind === 'vault' ? 'Nobody else can read these' : r.kind === 'home' ? 'Your Family Home' : 'Family Spaces you share'}
+                  {r.kind === 'vault' ? 'Nobody else can read these' : r.kind === 'home' ? 'Your Family Home' : 'Family Trees you share'}
                 </span>
                 <span className="scope-row__v">{r.kinlooms}</span>
               </div>

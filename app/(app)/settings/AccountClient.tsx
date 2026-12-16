@@ -197,8 +197,8 @@ export default function AccountClient({ initial, plan }: { initial: Profile; pla
           <p className="settings-card-text settings-card-text--flush">
             You’re on the <strong>{PLAN_LABEL[plan] ?? plan}</strong> plan.
             {plan === 'family'
-              ? ' It includes creating Family Spaces.'
-              : ' Creating a Family Space needs the Family plan.'}
+              ? ' It includes creating Family Trees.'
+              : ' Creating a Family Tree needs the Family plan.'}
           </p>
           {plan !== 'family' && (
             <div className="settings-plan-action">

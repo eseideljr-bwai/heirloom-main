@@ -29,7 +29,7 @@ export default async function LegacyBankHistoryThreadPage({ params }: { params: 
   let cannotAsk: string | undefined;
   if (!conversation.can_ask) {
     cannotAsk = subject.isSpace
-      ? 'Your Home is no longer in this Family Space, so you can read this conversation but not add to it.'
+      ? 'Your Home is no longer in this Family Tree, so you can read this conversation but not add to it.'
       : subject.personId == null
         ? `You can no longer see ${subject.name}, so you can read this conversation but not add to it.`
         : `${subject.firstName} has switched their Legacy Bank off, so you can read this conversation but not add to it.`;
@@ -60,7 +60,7 @@ export default async function LegacyBankHistoryThreadPage({ params }: { params: 
         <div>
           <h1 className="lb-chat-page__title">{title}</h1>
           <p className="lb-chat-page__sub">
-            {subject.isSpace ? `${subject.name} · Family Space` : subject.isYou ? 'Your own record' : `${subject.name}’s Legacy`}
+            {subject.isSpace ? `${subject.name} · Family Tree` : subject.isYou ? 'Your own record' : `${subject.name}’s Legacy`}
             {past && !subject.isSpace ? ' · Passed' : ''}
             {` · ${conversation.message_count} message${conversation.message_count === 1 ? '' : 's'}`}
           </p>

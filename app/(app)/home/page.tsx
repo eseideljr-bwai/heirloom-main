@@ -217,7 +217,7 @@ export default async function HomePage() {
       <section className="home-section">
         <div className="home-section__head">
           <p className="home-section__label">Your people</p>
-          <Link href="/spaces" className="home-section__link">Your Family Spaces →</Link>
+          <Link href="/spaces" className="home-section__link">Your Family Trees →</Link>
         </div>
         <div className="home-people kmScroll">
           {people.map(m => (

@@ -72,7 +72,7 @@ export default async function LegacyBankTryPage() {
 
           {spaces.length > 0 && (
             <div className="lb-chat-try__section">
-              <p className="eyebrow">Across a Family Space</p>
+              <p className="eyebrow">Across a Family Tree</p>
               <div className="lb-subject-grid">
                 {spaces.map(sp => (
                   <Link key={sp.id} href={`/spaces/legacy-bank?space=${encodeURIComponent(sp.id)}`} className="lb-subject-card">

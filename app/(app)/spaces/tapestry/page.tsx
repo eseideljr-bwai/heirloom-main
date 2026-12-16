@@ -135,7 +135,7 @@ export default async function FamilyTapestryPage({ searchParams }: { searchParam
   const space = main?.space ?? everyoneRes?.space ?? null;
   const facts = main?.facts ?? everyoneRes?.facts ?? null;
 
-  const spaceName = space?.name?.trim() || 'this Family Space';
+  const spaceName = space?.name?.trim() || 'this Family Tree';
 
   // Nothing published to the Space at all (no filter in play, so it isn't just
   // an empty filter): show who is in it and how to invite more, in place of an
@@ -307,7 +307,7 @@ export default async function FamilyTapestryPage({ searchParams }: { searchParam
 
       {main === null && (
         <section className="tap-head">
-          <DataNotice what="the kinlooms published to this Family Space" />
+          <DataNotice what="the kinlooms published to this Family Tree" />
         </section>
       )}
 
@@ -409,7 +409,7 @@ export default async function FamilyTapestryPage({ searchParams }: { searchParam
 
         {isPeople ? (
           peopleRows.length === 0 ? (
-            <div className="empty-card"><p className="empty-card__text">Nobody is in this Family Space yet.</p></div>
+            <div className="empty-card"><p className="empty-card__text">Nobody is in this Family Tree yet.</p></div>
           ) : (
             <div className="tap-people">
               {peopleRows.map(p => <PersonTile key={p.id} p={p} />)}
@@ -418,7 +418,7 @@ export default async function FamilyTapestryPage({ searchParams }: { searchParam
         ) : listed.length === 0 && !lead && !quote && pins.length === 0 ? (
           <div className="empty-card">
             <p className="empty-card__text">
-              {filtering ? 'Nothing matches that yet.' : 'Nothing has been published to this Family Space yet.'}
+              {filtering ? 'Nothing matches that yet.' : 'Nothing has been published to this Family Tree yet.'}
             </p>
           </div>
         ) : (

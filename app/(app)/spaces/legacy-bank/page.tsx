@@ -20,9 +20,9 @@ export default async function FamilyLegacyBankPage({ searchParams }: { searchPar
     return (
       <div className="fb-page">
         <p className="eyebrow">Family Legacy Bank</p>
-        <h1 className="fb-page__title">No Family Space yet.</h1>
+        <h1 className="fb-page__title">No Family Tree yet.</h1>
         <p className="fb-page__lead">
-          A Family Space’s Legacy Bank answers from what Homes publish into it. Your Home isn’t in one yet.
+          A Family Tree’s Legacy Bank answers from what Homes publish into it. Your Home isn’t in one yet.
         </p>
         <Link href="/legacy-bank/me" className="fb-ground__cta">Open My Legacy Bank →</Link>
       </div>
@@ -36,7 +36,7 @@ export default async function FamilyLegacyBankPage({ searchParams }: { searchPar
       throw err;
     });
 
-  const spaceName = scope.space?.name?.trim() || 'this Family Space';
+  const spaceName = scope.space?.name?.trim() || 'this Family Tree';
   const total = scope.kinlooms;
   const suggestions = [
     'What does this family believe about hard years?',
@@ -49,7 +49,7 @@ export default async function FamilyLegacyBankPage({ searchParams }: { searchPar
       <p className="eyebrow">Family Legacy Bank</p>
       <h1 className="fb-page__title">Ask about {spaceName}.</h1>
       <p className="fb-page__lead">
-        One question, every kinloom published into this Family Space. No invented facts.
+        One question, every kinloom published into this Family Tree. No invented facts.
         No impersonation, except &apos;As Me&apos;, which each person creates for themselves. Just deeper access to what its Homes chose to share.
       </p>
 
@@ -65,14 +65,14 @@ export default async function FamilyLegacyBankPage({ searchParams }: { searchPar
             placeholder="Ask about a person, a year, a tradition"
             intro={
               total > 0
-                ? `Ask anything about ${spaceName}. Answers come only from the ${total} kinloom${total === 1 ? '' : 's'} published here, never from a Home’s private pages and never from another Family Space.`
+                ? `Ask anything about ${spaceName}. Answers come only from the ${total} kinloom${total === 1 ? '' : 's'} published here, never from a Home’s private pages and never from another Family Tree.`
                 : `Nothing has been published into ${spaceName} that you can read yet, so there is nothing to draw on.`
             }
           />
         ) : (
           <div className="lb-chat">
             <div className="lb-chat__empty">
-              <p className="lb-chat__empty-title">The Legacy Bank is off for this Space.</p>
+              <p className="lb-chat__empty-title">The Legacy Bank is off for this Family Tree.</p>
               <p className="lb-chat__empty-sub">It can’t answer questions here right now.</p>
             </div>
           </div>
@@ -85,7 +85,7 @@ export default async function FamilyLegacyBankPage({ searchParams }: { searchPar
           </p>
           <p className="lb-ground__sub">
             Published to {spaceName} and readable by you. Nothing from a Home’s private
-            pages, nothing from another Space.
+            pages, nothing from another Family Tree.
           </p>
 
           {scope.rows.length > 0 && (

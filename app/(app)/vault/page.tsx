@@ -25,7 +25,7 @@ const VIEWS: { key: '' | Exclude<Audience, 'everything'>; label: string }[] = [
   { key: '',        label: 'Everything' },
   { key: 'private', label: 'Private' },
   { key: 'home',    label: 'In your Family Home' },
-  { key: 'space',   label: 'In a Family Space' },
+  { key: 'space',   label: 'In a Family Tree' },
 ];
 
 type ViewKey = (typeof VIEWS)[number]['key'];

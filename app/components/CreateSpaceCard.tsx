@@ -30,7 +30,7 @@ export default function CreateSpaceCard() {
         Or start your own. Your Family Home becomes its first Home, and you invite the others.
       </p>
       <Link href="/spaces/new" className="btn-save" style={{ display: 'inline-block', textDecoration: 'none' }}>
-        Create a Family Space
+        Create a Family Tree
       </Link>
     </>
   );

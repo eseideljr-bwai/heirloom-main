@@ -21,7 +21,7 @@ const SPELLED = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
 const spell = (n: number) => (n > 0 && n < 10 ? SPELLED[n] : String(n));
 
 function bandLabel(depth: number): string {
-  if (depth === 0) return 'Where this Family Space begins';
+  if (depth === 0) return 'Where this family begins';
   if (depth === 1) return 'Their children’s homes';
   return 'The next generation';
 }
@@ -77,7 +77,7 @@ export default async function FamilyTreePage() {
       }),
   ]);
   const space = state.status === 'ready' ? state.spaces.find(s => s.id === spaceId) : undefined;
-  const spaceName = space?.name?.trim() || 'This Family Space';
+  const spaceName = space?.name?.trim() || 'This Family Tree';
   const canAdd = space?.role === 'owner' && !space.read_only;
 
   const generations = tree?.generations ?? [];
@@ -96,7 +96,7 @@ export default async function FamilyTreePage() {
   return (
     <div className="tree-page">
       <section className="tree-head">
-        <p className="eyebrow">Family Space</p>
+        <p className="eyebrow">Family Tree</p>
         <h1 className="tree-head__title">{spaceName}</h1>
         {tree && (
           <p className="tree-head__sub">
@@ -163,7 +163,7 @@ export default async function FamilyTreePage() {
               changes who can read what.
             </p>
             <Link href="/spaces/tapestry" className="tree-note__link">
-              What this Family Space has published →
+              What this Family Tree has published →
             </Link>
           </div>
         </section>

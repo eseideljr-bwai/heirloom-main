@@ -189,18 +189,18 @@ export default function AudiencePicker({
       )}
 
       <div className="pub-group">
-        <p className="pub-group__label">Family Spaces</p>
+        <p className="pub-group__label">Family Trees</p>
         <div className="pub-group__opts">
           {spaces.length === 0 ? (
             <p className="pub-group__empty">
-              Your Family Home isn&rsquo;t in a Family Space yet. Anything you publish here stays in your Family Home.
+              Your Family Home isn&rsquo;t in a Family Tree yet. Anything you publish here stays in your Family Home.
             </p>
           ) : (
             spaces.map((s) => (
               <Option
                 key={s.id}
                 name={`Publish to ${s.name}`}
-                meta={roomMeta(s, 'Family Space')}
+                meta={roomMeta(s, 'Family Tree')}
                 on={selected.has(roomKey(s))}
                 disabled={disabled || s.read_only}
                 onToggle={() => toggle(s)}

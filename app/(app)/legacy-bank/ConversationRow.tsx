@@ -30,7 +30,7 @@ export default function ConversationRow({ conversation: c, href, showMessageCoun
   const subject = subjectOf(c);
   const title = conversationTitle(c);
 
-  const meta = [subject.isSpace ? `${subject.name} · Family Space` : subject.isYou ? 'Your own record' : subject.name];
+  const meta = [subject.isSpace ? `${subject.name} · Family Tree` : subject.isYou ? 'Your own record' : subject.name];
   if (showMessageCount) {
     meta.push(`${c.message_count} message${c.message_count === 1 ? '' : 's'}`);
   }
