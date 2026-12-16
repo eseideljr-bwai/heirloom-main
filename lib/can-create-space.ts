@@ -24,6 +24,6 @@ export function canUpgradeToCreateSpace(user: AuthUser): boolean {
 export function createSpaceBlockedReason(user: AuthUser): string | null {
   if (user.can_create_space) return null;
   return ownsHome(user) && user.plan !== 'family'
-    ? 'Creating a Family Space needs the Family plan.'
-    : 'Only the owner or a co-owner of your Family Home can create a Family Space. Ask them, or wait for an invitation.';
+    ? 'Creating a Family Tree needs the Family plan.'
+    : 'Only the owner or a co-owner of your Family Home can create a Family Tree. Ask them, or wait for an invitation.';
 }

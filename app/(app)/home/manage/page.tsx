@@ -116,7 +116,7 @@ export default async function ManageFamilyPage() {
       )}
 
       <p className="mg-page__foot">
-        Looking for the wider family? <Link href="/spaces">Your Family Spaces →</Link>
+        Looking for the wider family? <Link href="/spaces">Your Family Trees →</Link>
       </p>
     </div>
   );

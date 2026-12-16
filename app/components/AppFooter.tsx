@@ -20,7 +20,7 @@ import { CookieSettingsLink } from './analytics/CookieSettingsLink';
 
 const FOOTER_NAV = [
   { href: '/home',   label: 'My Home', exact: true },
-  { href: '/spaces', label: 'My Family Spaces' },
+  { href: '/spaces', label: 'My Family Trees' },
   { href: '/vault',  label: 'My Vault' },
 ];
 
@@ -46,7 +46,7 @@ export default function AppFooter({
   const name = (inSpaces ? activeFamilySpace?.name : home?.name)?.trim() || null;
 
   const parts = inSpaces
-    ? [name, 'a Family Space', 'extended family']
+    ? [name, 'a Family Tree', 'extended family']
     : [
         name,
         'your Family Home',

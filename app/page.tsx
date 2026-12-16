@@ -90,7 +90,7 @@ export default function Login() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo-kinloom.png" alt="Kinloom" style={{ height: 80, width: 'auto', margin: '0 auto 24px' }} />
           <h1 style={{ fontFamily: 'var(--font-serif)', fontWeight: 400, fontSize: 32, lineHeight: 1.2, margin: '0 0 8px', color: '#1a1a1a' }}>Welcome back</h1>
-          <p style={{ fontSize: 15, color: 'rgba(26,26,26,0.7)', margin: 0 }}>Sign in to your family space</p>
+          <p style={{ fontSize: 15, color: 'rgba(26,26,26,0.7)', margin: 0 }}>Sign in to Kinloom</p>
         </div>
 
         <div style={{ background: '#ffffff', border: '1px solid #d4d2cc', borderRadius: 16, padding: 32, boxShadow: '0 10px 30px -8px rgba(0,0,0,0.05)' }}>

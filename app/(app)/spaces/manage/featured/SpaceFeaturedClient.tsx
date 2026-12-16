@@ -150,7 +150,7 @@ export default function SpaceFeaturedClient({ spaceId, spaceName, slots, cards }
     setStatus(null);
     try {
       await saveSpaceFeatured(spaceId, picks);
-      setStatus({ kind: 'ok', text: 'Saved. Every home in this Space now sees this.' });
+      setStatus({ kind: 'ok', text: 'Saved. Every home in this Family Tree now sees this.' });
       router.refresh();
     } catch (err) {
       setStatus({ kind: 'error', text: saveError(err) });
@@ -199,7 +199,7 @@ export default function SpaceFeaturedClient({ spaceId, spaceName, slots, cards }
           more={slots.lead.hasMore}
         >
           {slots.lead.candidates.length === 0 ? (
-            <p className="feat-grid__empty">Nothing published to this Space carries a photograph or film yet.</p>
+            <p className="feat-grid__empty">Nothing published to this Family Tree carries a photograph or film yet.</p>
           ) : (
             slots.lead.candidates.map(c => (
               <Card key={c.id} c={c} on={picks.lead[0] === c.id} disabled={saving} onToggle={() => pickOne('lead', c.id)} />
@@ -312,8 +312,8 @@ export default function SpaceFeaturedClient({ spaceId, spaceName, slots, cards }
 
 function saveError(err: unknown): string {
   if (err instanceof ApiError) {
-    if (err.status === 403) return 'Only the owner of this Family Space can change what’s featured.';
-    if (err.status === 423) return 'This Family Space is read-only right now, so it can’t be changed.';
+    if (err.status === 403) return 'Only the owner of this Family Tree can change what’s featured.';
+    if (err.status === 423) return 'This Family Tree is read-only right now, so it can’t be changed.';
     if (err.status === 404) return 'One of those kinlooms is no longer available. Reload and choose again.';
     return err.firstFieldError() || err.message || 'Could not save.';
   }
